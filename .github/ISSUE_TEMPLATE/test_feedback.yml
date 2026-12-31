@@ -1,0 +1,130 @@
+name: 测试反馈
+description: 按 TESTING.md 清单在不同 Windows 环境测试后的完整反馈
+title: "[测试反馈] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢参与测试。请先阅读仓库中的 `TESTING.md`，并在**虚拟机或专用测试机**上执行；粘贴日志前请脱敏。
+  - type: input
+    id: version
+    attributes:
+      label: 安装包版本与 SHA256
+      placeholder: "v1.0.0 / FileTransferAgentSetup.exe / <sha256>"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: 系统版本与架构
+      description: 用 winver 查看，如 Windows 11 23H2 x64
+      placeholder: "Windows 11 23H2 x64"
+    validations:
+      required: true
+  - type: dropdown
+    id: admin
+    attributes:
+      label: 是否管理员
+      options:
+        - 是（管理员）
+        - 否（标准用户）
+    validations:
+      required: true
+  - type: dropdown
+    id: machine
+    attributes:
+      label: 测试环境
+      options:
+        - 虚拟机
+        - 专用测试机
+        - 其他（请在复现说明中注明）
+    validations:
+      required: true
+  - type: dropdown
+    id: arch
+    attributes:
+      label: 架构匹配情况
+      options:
+        - x64 正常安装
+        - x86 环境：安装器提示不支持
+        - x86 环境：其他表现（请说明）
+        - 未测试 x86
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 已测试的清单项目（TESTING.md 条目编号）
+      options:
+        - label: 安装包 SHA256 校验（1）
+        - label: 安装：中文界面、无 License 页、安装目录正确（2-6）
+        - label: 服务自动创建且自动启动，sc query 为 RUNNING（7-9）
+        - label: 重启后服务自启（10）
+        - label: 当前登录用户桌面收到文件，而非 systemprofile\Desktop（11-13）
+        - label: 重名文件、大小/数量限制（14-18）
+        - label: 停止 / 重启 / 关机行为（19-22）
+        - label: 端口绑定失败不报 RUNNING（23-25）
+        - label: 卸载后服务 stop/delete 干净、目录与快捷方式清理（26-30）
+        - label: 日志与事件查看器（31-34）
+        - label: 快捷方式与前台模式（35-37）
+        - label: 其他（请在下方说明）
+  - type: textarea
+    id: install_logs
+    attributes:
+      label: 安装 / 卸载日志
+      description: 如 %TEMP%\Setup Log*.txt 的相关片段
+      render: text
+  - type: textarea
+    id: service_status
+    attributes:
+      label: 服务状态
+      description: 粘贴 `FileTransferAgent.exe -k status` 与 `sc query FileTransferAgent` 输出
+      render: text
+      placeholder: |
+        > FileTransferAgent.exe -k status
+        > sc query FileTransferAgent
+    validations:
+      required: true
+  - type: textarea
+    id: event_log
+    attributes:
+      label: 事件查看器错误
+      description: 「Windows 日志 → 系统」中来源为 Service Control Manager 的相关事件；无错误可写「无」
+      render: text
+  - type: input
+    id: desktop_result
+    attributes:
+      label: 桌面路径实际结果
+      description: 日志中 Desktop root 的值 + 你实际看到文件落盘的位置
+      placeholder: "Desktop root: C:\\Users\\tester\\Desktop；文件实际在：..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤与异常说明
+      description: 按清单条目编号描述操作；如有失败项请附实际现象与日志
+      placeholder: |
+        例如：
+        - 条目 23：...
+        - 条目 27：...
+    validations:
+      required: true
+  - type: textarea
+    id: app_log
+    attributes:
+      label: FileTransferAgent.log 片段
+      description: logs\FileTransferAgent.log 中启动、上传、停止、绑定失败等相关行
+      render: text
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: 安全确认
+      options:
+        - label: 我是在虚拟机 / 专用测试机上运行，未在主力机安装
+          required: true
+        - label: 我已知悉服务以 LocalSystem 高权限运行，且本版本未签名、未审计、不保证安全
+          required: true
+        - label: 我已对日志与截图中的内网地址、个人路径等信息做脱敏处理
+          required: true

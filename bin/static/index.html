@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文件传输助手</title>
+  <link rel="icon" type="image/x-icon" href="/static/FileTransferAgent.ico">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+    <h1 class="page-title">文件传输助手</h1>
+
+    <main class="main">
+      <section class="panel upload-panel" aria-labelledby="upload-title">
+        <div class="panel-head">
+          <h2 id="upload-title">传输文件</h2>
+        </div>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button"
+             aria-label="点击选择文件或拖拽文件到此处">
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none"
+                 stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                 stroke-linejoin="round">
+              <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/>
+              <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+            </svg>
+          </div>
+          <p class="drop-title">拖拽文件到此处，或 <span class="link">点击选择文件</span></p>
+          <input type="file" id="file-input" multiple hidden>
+        </div>
+
+        <div class="subject-row" role="radiogroup" aria-label="科目">
+          <span class="subject-label">科目：</span>
+          <div class="subject-options" id="subject-options">
+            <label class="subject-item"><input type="radio" name="subject" value="语文"><span>语文</span></label>
+            <label class="subject-item"><input type="radio" name="subject" value="数学"><span>数学</span></label>
+            <label class="subject-item"><input type="radio" name="subject" value="英语"><span>英语</span></label>
+            <label class="subject-item"><input type="radio" name="subject" value="物理"><span>物理</span></label>
+            <label class="subject-item"><input type="radio" name="subject" value="化学"><span>化学</span></label>
+            <label class="subject-item"><input type="radio" name="subject" value="政治"><span>政治</span></label>
+            <label class="subject-item"><input type="radio" name="subject" value="历史"><span>历史</span></label>
+            <label class="subject-item"><input type="radio" name="subject" value="地理"><span>地理</span></label>
+            <label class="subject-item"><input type="radio" name="subject" value="生物"><span>生物</span></label>
+          </div>
+        </div>
+
+        <div class="queue" id="queue" hidden>
+          <div class="queue-head">
+            <span>待传输队列 (<span id="queue-count">0</span>)</span>
+            <button type="button" class="btn-text" id="clear-queue">清空</button>
+          </div>
+          <ul class="queue-list" id="queue-list"></ul>
+          <div class="progress-wrap" id="progress-wrap" hidden>
+            <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+            <span class="progress-label" id="progress-label">0%</span>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn-primary" id="upload-btn">开始传输</button>
+          </div>
+        </div>
+
+        <p class="result" id="result" hidden></p>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

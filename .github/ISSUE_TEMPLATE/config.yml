@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安全说明 / SECURITY.md
+    url: https://github.com/DuoXiaoBo7/FileTransferAgent/blob/main/SECURITY.md
+    about: 测试版风险说明、LocalSystem 服务提醒与漏洞报告方式
+  - name: 测试清单 / TESTING.md
+    url: https://github.com/DuoXiaoBo7/FileTransferAgent/blob/main/TESTING.md
+    about: 提交测试反馈前请先按此清单执行

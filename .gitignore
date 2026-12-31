@@ -1,0 +1,14 @@
+# Build output
+/build/
+/bin/FileTransferAgent.exe
+/uploads/
+
+# Installer payload staging and generated setup (attach to GitHub Releases instead)
+/installer/real/
+/installer/FileTransferAgentSetup.exe
+/installer/*.log
+*.old
+
+# Local workspace metadata
+.workbuddy/
+*.user
