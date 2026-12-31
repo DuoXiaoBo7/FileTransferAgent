@@ -3,6 +3,8 @@
 /bin/
 /logs/
 /uploads/
+/installer/real/
+/installer/*.exe
 *.old
 *.log
 

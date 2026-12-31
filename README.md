@@ -86,6 +86,8 @@ FileTransferAgent/
 │     ├─ style.css                 网页样式
 │     ├─ app.js                    前端逻辑（拖拽/多选、科目记忆、待传输队列、进度）
 │     └─ FileTransferAgent.ico     站点图标，同时作为 exe 图标资源来源
+├─ installer/
+│  └─ installer.iss                Inno Setup 7 打包脚本（安装/卸载服务、快捷方式、载荷 real\）
 ├─ CMakeLists.txt                  CMake 构建入口（ISO C++23、RC 图标、链接库）
 ├─ README.md                       项目介绍、功能、安装使用、服务命令、目录结构、链接
 ├─ BUILDING.md                     构建说明（工具链要求、CMake 命令、静态资源解析、版本号）
@@ -101,7 +103,7 @@ FileTransferAgent/
 
 ## 从源码构建
 
-见 [BUILDING.md](BUILDING.md)：用 MinGW-w64 + CMake 编译可执行文件。
+见 [BUILDING.md](BUILDING.md)：用 MinGW-w64 + CMake 编译可执行文件，再用 Inno Setup 7 和 `installer\installer.iss` 打包安装器。
 
 ## 测试与反馈
 
