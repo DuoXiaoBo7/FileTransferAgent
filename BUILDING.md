@@ -19,7 +19,7 @@ cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release --parallel
 ```
 
-产物：`bin\FileTransferAgent.exe`（图标与 `1.0.0.0` 版本信息由 `src\app.rc` 提供；图标取自 `src\static\FileTransferAgent.ico`，`CMakeLists.txt` 已把该目录加入 RC 头文件搜索路径）。
+产物：`bin\FileTransferAgent.exe`（构建生成物，不在仓库 tree 中；图标与 `1.0.0.0` 版本信息由 `src\app.rc` 提供；图标取自 `src\static\FileTransferAgent.ico`，`CMakeLists.txt` 已把该目录加入 RC 头文件搜索路径）。
 
 - 编译选项 `-Wall -Wextra`，期望零警告。
 - 构建产物不嵌入构建机绝对路径。
@@ -28,7 +28,7 @@ cmake --build build --config Release --parallel
 
 - 网页前端源码位于 `src\static\`（`index.html`、`style.css`、`app.js`、`FileTransferAgent.ico`）。
 - 运行时静态根目录按以下顺序解析：`<exe目录>\static`（安装后布局）→ `<exe目录>\..\src\static`（源码树开发布局）→ 当前工作目录；也可用 `--static-dir <path>` 显式指定。
-- 开发期直接在仓库根运行 `bin\FileTransferAgent.exe --port 8888`，访问 `http://127.0.0.1:8888/`。
+- 开发期直接在仓库根运行 `bin\FileTransferAgent.exe --port 8888`（构建后生成），访问 `http://127.0.0.1:8888/`。
 - 日志写入 `<静态根目录的上一级>\logs\FileTransferAgent.log`（源码树运行时为仓库根 `logs\`，已由 `.gitignore` 忽略）；超过 5 MiB 轮转为 `.old.log`。
 
 ## 3. 版本号

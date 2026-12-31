@@ -86,7 +86,7 @@ FileTransferAgent/
 │     ├─ style.css                 网页样式
 │     ├─ app.js                    前端逻辑（拖拽/多选、科目记忆、待传输队列、进度）
 │     └─ FileTransferAgent.ico     站点图标，同时作为 exe 图标资源来源
-├─ CMakeLists.txt                  CMake 构建入口（ISO C++23、RC 图标、输出 bin\FileTransferAgent.exe）
+├─ CMakeLists.txt                  CMake 构建入口（ISO C++23、RC 图标、链接库）
 ├─ README.md                       项目介绍、功能、安装使用、服务命令、目录结构、链接
 ├─ BUILDING.md                     构建说明（工具链要求、CMake 命令、静态资源解析、版本号）
 ├─ TESTING.md                      测试清单（安装、服务、桌面路径、端口冲突、卸载、日志等）
@@ -97,11 +97,11 @@ FileTransferAgent/
 └─ .gitignore                      忽略构建产物、本地脚本、日志与本机工具链文件
 ```
 
-构建产物（`build\`、`bin\`、`logs\`、`uploads\`）与本地打包文件不入库；安装包发布在 GitHub Releases。
+构建与运行产生的文件（`build\`、可执行文件、`logs\`、`uploads\` 等）与本地打包文件不入库；安装包发布在 GitHub Releases。
 
 ## 从源码构建
 
-见 [BUILDING.md](BUILDING.md)：用 MinGW-w64 + CMake 编译出 `bin\FileTransferAgent.exe`。
+见 [BUILDING.md](BUILDING.md)：用 MinGW-w64 + CMake 编译可执行文件。
 
 ## 测试与反馈
 
