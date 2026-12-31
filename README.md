@@ -93,7 +93,8 @@ FileTransferAgent/
 ├─ TESTING_NOTICE.md               测试声明（未签名、仅限测试机、不保证安全、LocalSystem 风险）
 ├─ SECURITY.md                     安全说明与漏洞报告方式
 ├─ CONTRIBUTING.md                 如何提建议、报 Bug、提交 PR
-└─ LICENSE                         MIT 许可证
+├─ LICENSE                         MIT 许可证
+└─ .gitignore                      忽略构建产物与运行日志，不提交生成文件
 ```
 
 构建与运行产生的文件（`build\`、可执行文件、`logs\`、`uploads\` 等）与本地打包文件不入库；安装包发布在 GitHub Releases。

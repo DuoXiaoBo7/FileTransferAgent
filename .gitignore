@@ -1,0 +1,10 @@
+# Build and runtime output
+/build/
+/bin/
+/logs/
+/uploads/
+*.old
+*.log
+
+# IDE / editor files
+*.user
