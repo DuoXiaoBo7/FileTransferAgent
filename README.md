@@ -70,31 +70,22 @@
 
 ```text
 FileTransferAgent\
-├─ src\
-│  ├─ main.cpp              HTTP 服务、上传、桌面定位、Windows 服务、-k 命令、日志
-│  ├─ httplib.h             cpp-httplib v0.73.0（单头文件）
-│  ├─ LICENSE-httplib.txt   cpp-httplib MIT 声明
-│  └─ app.rc                图标与版本信息
-├─ bin\static\              网页前端（index.html / style.css / app.js / 图标）
-├─ installer\
-│  ├─ installer.iss         Inno Setup 脚本
-│  ├─ FileTransferAgent.ico 安装器与程序图标
-│  ├─ LICENSE.txt           随安装包分发
-│  └─ real\                 打包暂存目录（构建时生成，不入库）
-├─ CMakeLists.txt
-├─ qt-toolchain.cmake
-├─ build.bat
-├─ LICENSE                  项目许可证（MIT）
-├─ TESTING_NOTICE.md        测试版声明（未签名、仅限测试机、不保证安全）
-├─ BUILDING.md              构建与打包说明
-├─ TESTING.md               测试清单
-├─ SECURITY.md              安全说明
-└─ CONTRIBUTING.md          如何提建议与提交改动
+├─ .github\                     Issue 表单与 PR 模板
+├─ src\                         C++ 源码、cpp-httplib、app.rc、第三方许可
+├─ bin\static\                  网页前端（index.html / style.css / app.js / 图标）
+├─ installer\                   installer.iss 与安装器图标
+├─ CMakeLists.txt               构建入口
+├─ README.md / BUILDING.md / TESTING.md / SECURITY.md / CONTRIBUTING.md
+├─ TESTING_NOTICE.md            测试版声明（未签名、仅限测试机、不保证安全）
+├─ LICENSE                      MIT
+└─ .gitignore
 ```
+
+构建产物（`build\`、`bin\FileTransferAgent.exe`、`installer\real\`、`FileTransferAgentSetup.exe`、`SHA256SUMS.txt`）不入库，安装包发布在 GitHub Releases。
 
 ## 从源码构建
 
-见 [BUILDING.md](BUILDING.md)。简要步骤：`build.bat` 生成 `bin\FileTransferAgent.exe`，按说明组装 `installer\real\`，用 Inno Setup 7 编译 `installer\installer.iss`。
+见 [BUILDING.md](BUILDING.md)：用 MinGW-w64 + CMake 编译出 `bin\FileTransferAgent.exe`，组装 `installer\real\` 载荷，再用 Inno Setup 7 编译 `installer\installer.iss` 生成 `FileTransferAgentSetup.exe`。
 
 ## 测试与反馈
 

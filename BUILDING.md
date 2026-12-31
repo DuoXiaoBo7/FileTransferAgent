@@ -5,25 +5,18 @@
 | 组件 | 要求 | 说明 |
 |---|---|---|
 | 系统 | Windows 10/11 x64 | 仅构建 x64 可执行文件 |
-| 编译器 | MinGW-w64 GCC 13.1.0（推荐 Qt 6.8.3 自带） | 默认路径 `D:\Qt\Tools\mingw1310_64`；其他 GCC 13+ 需修改 `qt-toolchain.cmake` 与 `build.bat` 中的 `QT_ROOT` |
-| CMake | 3.30+ | 默认 `D:\Qt\Tools\CMake_64\bin\cmake.exe` |
-| Inno Setup | 7（已测试） | 提供 `Languages\ChineseSimplified.isl`；默认安装路径 `D:\Program Files\Inno Setup 7\ISCC.exe` |
+| 编译器 | MinGW-w64 GCC 13+（已测试 GCC 13.1.0） | 需 `g++.exe`、`windres.exe`、`mingw32-make.exe` 在 `PATH` 中；可用 Qt 6.8.3 自带的 `Tools\mingw1310_64`，也可用任意 MinGW-w64 发行版 |
+| CMake | 3.30+ | 例如 Qt 自带的 `Tools\CMake_64\bin\cmake.exe` |
+| Inno Setup | 7（已测试） | 需包含 `Languages\ChineseSimplified.isl` |
 
-项目使用 ISO C++23 标准库与单头文件 `src/httplib.h`，**不链接任何 Qt 库**；Qt 工具链仅作为编译器/CMake 来源。Windows 链接库：`ws2_32 shell32 ole32 wtsapi32 userenv`。
+项目使用 ISO C++23 标准库与单头文件 `src/httplib.h`，**不链接任何 Qt 库**；Qt 工具链只作为编译器/CMake 来源，用其他 MinGW-w64 同样可以构建。Windows 链接库：`ws2_32 shell32 ole32 wtsapi32 userenv`。
 
 ## 1. 编译可执行文件
 
-在仓库根目录（`FileTransferAgent\`）运行：
+把 MinGW-w64 的 `bin`（含 `g++.exe`、`windres.exe`、`mingw32-make.exe`）与 CMake 的 `bin` 加入 `PATH`，然后在仓库根目录运行：
 
 ```bat
-build.bat
-```
-
-等价的手动命令：
-
-```bat
-set PATH=D:\Qt\Tools\mingw1310_64\bin;D:\Qt\Tools\CMake_64\bin;%PATH%
-cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=qt-toolchain.cmake
+cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release --parallel
 ```
 
@@ -41,8 +34,8 @@ cmake --build build --config Release --parallel
 mkdir installer\real\static
 copy /Y bin\FileTransferAgent.exe installer\real\
 copy /Y bin\static\* installer\real\static\
-copy /Y installer\LICENSE.txt installer\real\
-copy /Y installer\TESTING_NOTICE.txt installer\real\
+copy /Y LICENSE installer\real\LICENSE.txt
+copy /Y TESTING_NOTICE.md installer\real\TESTING_NOTICE.txt
 copy /Y src\LICENSE-httplib.txt installer\real\
 ```
 
@@ -64,27 +57,28 @@ real\
 ## 3. 打包安装器
 
 ```bat
-"C:\Program Files (x86)\Inno Setup 7\ISCC.exe" installer\installer.iss
+"<Inno Setup 7 安装目录>\ISCC.exe" installer\installer.iss
 ```
 
-（本机使用路径为 `D:\Program Files\Inno Setup 7\ISCC.exe`。）产物：`installer\FileTransferAgentSetup.exe`。
+例如本机为 `"D:\Program Files\Inno Setup 7\ISCC.exe"`。产物：`installer\FileTransferAgentSetup.exe`。
 
 `installer\installer.iss` 的关键固定配置：
 
 - 安装目录 `{commonpf}\FileTransferAgent`（即 `C:\Program Files\FileTransferAgent`）；仅简体中文；仅管理员；无 License 确认页。
 - 开始菜单组与桌面快捷方式「文件传输助手」，由安装器创建并指向 `{app}\FileTransferAgent.exe`（安装目录内不放 `.lnk`）。
 - 安装后依次执行 `FileTransferAgent.exe -k uninstall / install / start`；卸载时执行 `-k uninstall`，并清理 `{app}\logs`。
-- `installer.iss` 为 UTF-8 with BOM，确保中文名称正确编译。
+- `installer.iss` 为 UTF-8 with BOM，`FileTransferAgent.ico` 为安装器/快捷方式图标。
 
 ## 4. 版本号与发布
 
 - 版本号出现位置：`installer\installer.iss` 的 `#define AppVersion "1.0.0"`（生成 `AppVersion`、`VersionInfoVersion`、`VersionInfoProductVersion`）；`src\app.rc` 的 `FILEVERSION`/`PRODUCTVERSION`/`FileVersion`/`ProductVersion`。本项目不使用 XML 元数据。
 - 发布步骤：编译 exe → 同步 `installer\real\FileTransferAgent.exe` → ISCC 打包 → 计算 `certutil -hashfile installer\FileTransferAgentSetup.exe SHA256`（或 `sha256sum`）写入 `SHA256SUMS.txt` → 在 GitHub Releases 新建 tag `v1.0.0`，上传 `FileTransferAgentSetup.exe` 与 `SHA256SUMS.txt`。
+- Release 不在仓库目录树里：它是 GitHub 平台侧的 tag + 附件，见仓库的 Releases 页面。
 - 发布包为**未签名测试版**，Release Notes 必须保留该声明，并提醒仅在虚拟机/测试机运行。
-- 不要把证书、私钥、内网地址、个人路径、真实部署配置或 `.workbuddy`、`build`、`uploads`、`installer\real` 提交进仓库或打进发布包。
+- 不要把证书、私钥、内网地址、个人路径、真实部署配置或 `.workbuddy`、`build`、`uploads`、`installer\real`、本机工具链脚本提交进仓库或打进发布包。
 
 ## 5. 常见问题
 
-- **`build.bat` 找不到工具链**：安装 Qt 6.8.3 到 `D:\Qt`，或修改 `build.bat` 的 `QT_ROOT` 与 `qt-toolchain.cmake` 的 `QT_ROOT`。
+- **找不到编译器或 `windres`**：确认 MinGW-w64 的 `bin`（`g++.exe`、`windres.exe`、`mingw32-make.exe`）已加入 `PATH`；或使用 `-DCMAKE_CXX_COMPILER=...`、`-DCMAKE_RC_COMPILER=...` 显式指定。
 - **ISCC 中文乱码**：确认 `installer.iss` 带 UTF-8 BOM；用 Inno Setup 7 打开并编译。
 - **`real\` 目录缺失导致编译失败**：按第 2 步组装载荷后再执行 ISCC。

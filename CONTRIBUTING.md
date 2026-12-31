@@ -14,9 +14,10 @@
 ## 提交代码（Pull Request）
 
 1. Fork 本仓库，基于 `main` 创建分支，例如 `fix/service-uninstall`。
-2. 修改后本地构建并自测：
+2. 修改后本地构建并自测（步骤见 `BUILDING.md`）：
    ```bat
-   build.bat
+   cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+   cmake --build build --config Release --parallel
    ```
    期望零警告；涉及服务/安装器时按 `TESTING.md` 回归相关条目，并重新执行 `ISCC` 打包确认 `installer.iss` 可编译。
 3. 只提交源码与必要资源；**不要提交** `build\`、`bin\FileTransferAgent.exe`、`installer\real\`、`installer\FileTransferAgentSetup.exe`、`uploads\`、`.workbuddy\`、日志、证书、私钥或真实配置。
