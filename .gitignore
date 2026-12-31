@@ -1,18 +1,10 @@
-# Build output
+# Build and runtime output
 /build/
 /bin/
 /logs/
 /uploads/
-
-# Local build helpers and packaging files (machine-specific, not part of the repo)
-/build.bat
-/qt-toolchain.cmake
-/installer/
-
-# Runtime leftovers
 *.old
 *.log
 
-# Local workspace metadata
-.workbuddy/
+# IDE / editor files
 *.user

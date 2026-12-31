@@ -15,7 +15,7 @@
 
 ## 提交前检查
 
-- [ ] 未提交构建产物与本机文件（`build\`、`bin\`、`logs\`、`uploads\`、`installer\`）
+- [ ] 未提交构建产物与本机文件（`build\`、`bin\`、`logs\`、`uploads\`）
 - [ ] 未包含证书、私钥、内网地址、个人路径或真实配置
 - [ ] 已同步更新相关文档（README / BUILDING / TESTING / SECURITY）
 - [ ] 同意以 MIT License 授权本次改动

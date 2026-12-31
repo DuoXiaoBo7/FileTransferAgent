@@ -20,7 +20,7 @@
    cmake --build build --config Release --parallel
    ```
    期望零警告；涉及服务行为时按 `TESTING.md` 回归相关条目。
-3. 只提交源码与必要资源；**不要提交** `build\`、`bin\`、`logs\`、`uploads\`、`installer\`、`.workbuddy\`、日志、证书、私钥或真实配置。
+3. 只提交源码与必要资源；**不要提交** `build\`、`bin\`、`logs\`、`uploads\`、本机工具脚本、日志、证书、私钥或真实配置。
 4. 提交信息说明「改了什么、为什么」；涉及界面/服务行为变化时同步更新 README / BUILDING / TESTING 文档。
 5. 发起 PR 并填写 PR 模板（改动说明、验证命令与结果、风险与兼容性影响）。CI 非必需，但请在描述中写清你的测试环境（Windows 版本、x64、是否管理员）。
 6. 维护者会以评论形式反馈；需要修改时直接在原分支追加提交即可。
