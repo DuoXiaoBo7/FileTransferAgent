@@ -1,5 +1,5 @@
 ﻿; FileTransferAgent installer (Chinese only, admin, httpd-style -k service control)
-; Payload: real\ (flat exe + licenses + static\)
+; Payload: ..\bin\FileTransferAgent.exe + static\* + licenses (no staging dir)
 #define AppName "FileTransferAgent"
 #define AppVersion "1.0.0"
 
@@ -20,9 +20,9 @@ ArchitecturesAllowed=x64compatible
 PrivilegesRequired=admin
 ArchitecturesInstallIn64BitMode=x64compatible
 DefaultGroupName=文件传输助手
-OutputDir=.
+OutputDir=..\build
 OutputBaseFilename={#AppName}Setup
-SetupIconFile=..\src\static\FileTransferAgent.ico
+SetupIconFile=static\FileTransferAgent.ico
 SolidCompression=yes
 WizardStyle=modern dynamic windows11
 LanguageDetectionMethod=none
@@ -33,7 +33,11 @@ UsePreviousAppDir=no
 Name: "chinesesimplified"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
 
 [Files]
-Source: ".\real\*"; DestDir: "{app}"; Excludes: "*.old"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\bin\FileTransferAgent.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "static\*"; DestDir: "{app}\static"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
+Source: "..\TESTING_NOTICE.md"; DestDir: "{app}"; DestName: "TESTING_NOTICE.txt"; Flags: ignoreversion
+Source: "LICENSE-httplib.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\文件传输助手"; Filename: "{app}\{#AppName}.exe"

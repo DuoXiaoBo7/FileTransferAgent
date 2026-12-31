@@ -80,14 +80,13 @@ FileTransferAgent/
 │  ├─ main.cpp                     HTTP 服务、上传落盘、桌面定位、Windows 服务、-k 命令、日志
 │  ├─ httplib.h                    cpp-httplib v0.73.0 单头文件（HTTP 协议实现）
 │  ├─ app.rc                       程序图标（static\FileTransferAgent.ico）与 1.0.0.0 版本信息
+│  ├─ installer.iss                Inno Setup 7 打包脚本（直接引用 bin\FileTransferAgent.exe、static\* 与许可证，无需额外目录）
 │  ├─ LICENSE-httplib.txt          cpp-httplib 的 MIT 许可声明
 │  └─ static/
 │     ├─ index.html                网页入口（标题「文件传输助手」、上传与科目选择界面）
 │     ├─ style.css                 网页样式
 │     ├─ app.js                    前端逻辑（拖拽/多选、科目记忆、待传输队列、进度）
 │     └─ FileTransferAgent.ico     站点图标，同时作为 exe 图标资源来源
-├─ installer/
-│  └─ installer.iss                Inno Setup 7 打包脚本（安装/卸载服务、快捷方式、载荷 real\）
 ├─ CMakeLists.txt                  CMake 构建入口（ISO C++23、RC 图标、链接库）
 ├─ README.md                       项目介绍、功能、安装使用、服务命令、目录结构、链接
 ├─ BUILDING.md                     构建说明（工具链要求、CMake 命令、静态资源解析、版本号）
@@ -103,7 +102,7 @@ FileTransferAgent/
 
 ## 从源码构建
 
-见 [BUILDING.md](BUILDING.md)：用 MinGW-w64 + CMake 编译可执行文件，再用 Inno Setup 7 和 `installer\installer.iss` 打包安装器。
+见 [BUILDING.md](BUILDING.md)：用 MinGW-w64 + CMake 编译可执行文件，再用 Inno Setup 7 编译 `src\installer.iss` 打包（产物在 `build\`）。
 
 ## 测试与反馈
 
