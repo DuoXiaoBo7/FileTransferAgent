@@ -55,7 +55,7 @@
 |---|---|
 | `--host <addr>` | 监听地址，默认 `0.0.0.0` |
 | `--port <1-65535>` | 监听端口，默认 `8888` |
-| `--static-dir <path>` | 静态网页根目录（默认 `<exe目录>\static`，兼容开发期 `bin\static`） |
+| `--static-dir <path>` | 静态网页根目录（默认 `<exe目录>\static`，开发期为 `src\static`） |
 | `--desktop-dir <path>` | 覆盖桌面目录（仅测试用） |
 | `--help` / `-h` | 显示帮助 |
 | `-k <cmd>` | 服务管理：`install`、`uninstall`、`start`、`stop`、`restart`、`status` |
@@ -69,23 +69,39 @@
 ## 目录结构
 
 ```text
-FileTransferAgent\
-├─ .github\                     Issue 表单与 PR 模板
-├─ src\                         C++ 源码、cpp-httplib、app.rc、第三方许可
-├─ bin\static\                  网页前端（index.html / style.css / app.js / 图标）
-├─ installer\                   installer.iss 与安装器图标
-├─ CMakeLists.txt               构建入口
-├─ README.md / BUILDING.md / TESTING.md / SECURITY.md / CONTRIBUTING.md
-├─ TESTING_NOTICE.md            测试版声明（未签名、仅限测试机、不保证安全）
-├─ LICENSE                      MIT
-└─ .gitignore
+FileTransferAgent/
+├─ .github/
+│  ├─ ISSUE_TEMPLATE/
+│  │  ├─ bug_report.yml            Bug 报告表单（版本、系统、问题类别、复现、日志）
+│  │  ├─ test_feedback.yml         测试反馈表单（按 TESTING.md 清单逐项反馈）
+│  │  └─ config.yml                新建 Issue 页的引导链接（SECURITY.md / TESTING.md）
+│  └─ PULL_REQUEST_TEMPLATE.md     PR 模板（改动说明、验证、检查项）
+├─ src/
+│  ├─ main.cpp                     HTTP 服务、上传落盘、桌面定位、Windows 服务、-k 命令、日志
+│  ├─ httplib.h                    cpp-httplib v0.73.0 单头文件（HTTP 协议实现）
+│  ├─ app.rc                       程序图标（static\FileTransferAgent.ico）与 1.0.0.0 版本信息
+│  ├─ LICENSE-httplib.txt          cpp-httplib 的 MIT 许可声明
+│  └─ static/
+│     ├─ index.html                网页入口（标题「文件传输助手」、上传与科目选择界面）
+│     ├─ style.css                 网页样式
+│     ├─ app.js                    前端逻辑（拖拽/多选、科目记忆、待传输队列、进度）
+│     └─ FileTransferAgent.ico     站点图标，同时作为 exe 图标资源来源
+├─ CMakeLists.txt                  CMake 构建入口（ISO C++23、RC 图标、输出 bin\FileTransferAgent.exe）
+├─ README.md                       项目介绍、功能、安装使用、服务命令、目录结构、链接
+├─ BUILDING.md                     构建说明（工具链要求、CMake 命令、静态资源解析、版本号）
+├─ TESTING.md                      测试清单（安装、服务、桌面路径、端口冲突、卸载、日志等）
+├─ TESTING_NOTICE.md               测试声明（未签名、仅限测试机、不保证安全、LocalSystem 风险）
+├─ SECURITY.md                     安全说明与漏洞报告方式
+├─ CONTRIBUTING.md                 如何提建议、报 Bug、提交 PR
+├─ LICENSE                         MIT 许可证
+└─ .gitignore                      忽略构建产物、本地脚本、日志与本机工具链文件
 ```
 
-构建产物（`build\`、`bin\FileTransferAgent.exe`、`installer\real\`、`FileTransferAgentSetup.exe`、`SHA256SUMS.txt`）不入库，安装包发布在 GitHub Releases。
+构建产物（`build\`、`bin\`、`logs\`、`uploads\`）与本地打包文件不入库；安装包发布在 GitHub Releases。
 
 ## 从源码构建
 
-见 [BUILDING.md](BUILDING.md)：用 MinGW-w64 + CMake 编译出 `bin\FileTransferAgent.exe`，组装 `installer\real\` 载荷，再用 Inno Setup 7 编译 `installer\installer.iss` 生成 `FileTransferAgentSetup.exe`。
+见 [BUILDING.md](BUILDING.md)：用 MinGW-w64 + CMake 编译出 `bin\FileTransferAgent.exe`。
 
 ## 测试与反馈
 

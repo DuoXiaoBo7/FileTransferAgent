@@ -1,18 +1,17 @@
 # Build output
 /build/
-/bin/FileTransferAgent.exe
+/bin/
+/logs/
 /uploads/
 
-# Local build helpers (machine-specific toolchain paths, not part of the repo)
+# Local build helpers and packaging files (machine-specific, not part of the repo)
 /build.bat
 /qt-toolchain.cmake
+/installer/
 
-# Installer payload staging and generated artifacts (published on GitHub Releases)
-/installer/real/
-/installer/FileTransferAgentSetup.exe
-/installer/SHA256SUMS.txt
-/installer/*.log
+# Runtime leftovers
 *.old
+*.log
 
 # Local workspace metadata
 .workbuddy/

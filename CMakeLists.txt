@@ -26,6 +26,8 @@ if(WIN32)
     target_link_libraries(FileTransferAgent PRIVATE ws2_32 shell32 ole32 wtsapi32 userenv)
     enable_language(RC)
     target_sources(FileTransferAgent PRIVATE src/app.rc)
+    # Lets windres resolve the icon referenced by src/app.rc.
+    target_include_directories(FileTransferAgent PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/static")
 endif()
 
 if(MSVC)

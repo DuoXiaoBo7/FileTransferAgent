@@ -550,7 +550,7 @@ fs::path resolve_base_dir(const char* argv0) {
                 dir = dir.parent_path();
             }
             if (fs::is_directory(dir / "static", ec) ||
-                fs::is_directory(dir / "bin" / "static", ec)) {
+                fs::is_directory(dir / "src" / "static", ec)) {
                 return dir;
             }
         }
@@ -564,11 +564,11 @@ fs::path resolve_base_dir(const char* argv0) {
 
 fs::path resolve_static_dir(const fs::path& base_dir) {
     std::error_code ec;
-    // Installed layout keeps static assets next to the exe; dev build uses bin/static.
+    // Installed layout keeps static assets next to the exe; source tree uses src/static.
     if (fs::is_directory(base_dir / "static", ec)) {
         return base_dir / "static";
     }
-    return base_dir / "bin" / "static";
+    return base_dir / "src" / "static";
 }
 
 std::optional<int> parse_port(std::string_view text) {
@@ -593,7 +593,7 @@ bool parse_args(int argc, char* argv[], Config& cfg) {
 #endif
                       << "  --host <addr>        Bind address (default: 0.0.0.0)\n"
                       << "  --port <1-65535>     Listen port (default: 8888)\n"
-                      << "  --static-dir <path>   Static web root (default: ./static, ./bin/static)\n"
+                      << "  --static-dir <path>   Static web root (default: ./static, ./src/static)\n"
                       << "  --desktop-dir <path> Override auto-detected Desktop folder\n";
             return false;
         }
