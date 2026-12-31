@@ -84,7 +84,8 @@ FileTransferAgent\
 ├─ CMakeLists.txt
 ├─ qt-toolchain.cmake
 ├─ build.bat
-├─ LICENSE                  项目许可证（MIT + 测试声明）
+├─ LICENSE                  项目许可证（MIT）
+├─ TESTING_NOTICE.md        测试版声明（未签名、仅限测试机、不保证安全）
 ├─ BUILDING.md              构建与打包说明
 ├─ TESTING.md               测试清单
 ├─ SECURITY.md              安全说明
@@ -104,6 +105,6 @@ FileTransferAgent\
 
 ## 许可与安全
 
-- 项目代码：MIT License，见 [LICENSE](LICENSE)；发布包内同样附带 `LICENSE.txt` 与 `LICENSE-httplib.txt`。
-- **仅供测试 / 不保证安全**：未审计、未签名；请在虚拟机或专用测试机运行，详见 [SECURITY.md](SECURITY.md)。
+- 项目代码：MIT License，见 [LICENSE](LICENSE)；发布包内同样附带 `LICENSE.txt`、`TESTING_NOTICE.txt` 与 `LICENSE-httplib.txt`。
+- **仅供测试 / 不保证安全**：未审计、未签名；请在虚拟机或专用测试机运行，详见 [TESTING_NOTICE.md](TESTING_NOTICE.md) 与 [SECURITY.md](SECURITY.md)。
 - 本仓库与发布包不包含证书、私钥、内网地址或真实部署配置。

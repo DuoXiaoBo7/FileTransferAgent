@@ -42,6 +42,7 @@ mkdir installer\real\static
 copy /Y bin\FileTransferAgent.exe installer\real\
 copy /Y bin\static\* installer\real\static\
 copy /Y installer\LICENSE.txt installer\real\
+copy /Y installer\TESTING_NOTICE.txt installer\real\
 copy /Y src\LICENSE-httplib.txt installer\real\
 ```
 
@@ -52,6 +53,7 @@ real\
 ├─ FileTransferAgent.exe
 ├─ LICENSE.txt
 ├─ LICENSE-httplib.txt
+├─ TESTING_NOTICE.txt
 └─ static\
    ├─ FileTransferAgent.ico
    ├─ app.js
